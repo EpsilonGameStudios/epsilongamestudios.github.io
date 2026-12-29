@@ -51,8 +51,9 @@
                 <h1 style="font-weight: 500;">Our <strong>games </strong></h1>
                 <p style="margin-top: -10px;">What we've released and what we're currently working on</p>
             </div>
+            <div class="gameshowcase-wrap">
             <div class="gameshowcase">
-                <div class="gamecont frontiers">
+                <div class="gamecont">
                     <img src="images/frontiers.png" alt="Frontiers thumbnail" class="gamethumb">
                     <div class="gameinfocont">
                         <h3 class="gametitle">Frontiers London</h3>
@@ -64,7 +65,7 @@
                     </div>
                     <p class="gamedesc2"><b>🛠️ Currently in development on Polytoria.</b><br><i>Developed in collaboration with Finster Corporation and Serrat Studios</i></p>
                 </div>
-                <div class="gamecont ergurf">
+                <div class="gamecont">
                     <img src="images/ERGURF.png" alt="ERG URF thumbnail" class="gamethumb">
                     <div class="gameinfocont">
                         <h3 class="gametitle">ERG Underground Research Facility</h3>
@@ -81,7 +82,7 @@
                         Play
                     </a>
                 </div>
-                <div class="gamecont erghq">
+                <div class="gamecont">
                     <img src="images/ERGHQ.png" alt="ERG HQ thumbnail" class="gamethumb">
                     <div class="gameinfocont">
                         <h3 class="gametitle">ERG Headquarters</h3>
@@ -98,7 +99,7 @@
                         Play
                     </a>
                 </div>
-                <div class="gamecont ergbhrc">
+                <div class="gamecont">
                     <img src="images/ERGBHRC.png" alt="ERG BHRC thumbnail" class="gamethumb">
                     <div class="gameinfocont">
                         <h3 class="gametitle">ERG Black Hole Research Centre (Derelict)</h3>
@@ -115,6 +116,41 @@
                         Play
                     </a>
                 </div>
+                <div class="gamecont">
+                    <img src="images/EMS.png" alt="Epsell MS thumbnail" class="gamethumb">
+                    <div class="gameinfocont">
+                        <h3 class="gametitle">Epsell Manchester Superstore</h3>
+                        <span class="platformbadge rblx">
+                            <img src="images/robloxLogo.png" alt="Roblox" class="platformicon">
+                            Roblox
+                        </span><br>
+                        <p class="gamedesc">A store located in the city of Manchester in the United Kingdom, stocked with a variety of groceries, snacks, beverages and household essentials.</p><br>
+                    </div>
+                    <a href="https://www.roblox.com/games/16029002201" class="gamebtn" rel="noopener">
+                        <svg class="gamebtnicon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.8-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/>
+                        </svg>
+                        Play
+                    </a>
+                </div>
+                <div class="gamecont">
+                    <img src="images/EBCS.png" alt="Epsell BCS thumbnail" class="gamethumb">
+                    <div class="gameinfocont">
+                        <h3 class="gametitle">Epsell Bristol Convenience Store</h3>
+                        <span class="platformbadge rblx">
+                            <img src="images/robloxLogo.png" alt="Roblox" class="platformicon">
+                            Roblox
+                        </span><br>
+                        <p class="gamedesc">A convenience store located within the British suburbs, with high-quality essentials such as groceries, snacks, beverages and household items.</p><br>
+                    </div>
+                    <a href="https://www.roblox.com/games/13673110529" class="gamebtn" rel="noopener">
+                        <svg class="gamebtnicon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.8-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/>
+                        </svg>
+                        Play
+                    </a>
+                </div>
+            </div>
             </div>
             <div class="textbox4" style="text-align: center;">
                 <h1 style="font-weight: 500;">Our <strong>partners </strong></h1>
@@ -161,7 +197,7 @@
             menuToggle.addEventListener('click', () => {
                 navMenu.classList.toggle('open');
                 if (navMenu.classList.contains('open')) {
-                    menuToggle.innerHTML = '✖';
+                    menuToggle.innerHTML = '✕';
                 } else {
                     menuToggle.innerHTML = '☰';
                 }
