@@ -221,8 +221,14 @@
             const nextBtn = document.querySelector('.showcase-chevron.right');
 
             if (gameShowcase && gameShowcaseWrap) {
-                const updateEdgeFades = () => {
-                    const maxScroll = gameShowcase.scrollWidth - gameShowcase.clientWidth;
+                const getMaxScroll = () =>
+                    Math.max(0, gameShowcase.scrollWidth - gameShowcase.clientWidth);
+
+                const getCards = () =>
+                    Array.from(gameShowcase.querySelectorAll('.gamecont'));
+
+                const updateEdgeState = () => {
+                    const maxScroll = getMaxScroll();
                     const noOverflow = maxScroll <= 4;
                     const atStart = noOverflow || gameShowcase.scrollLeft <= 4;
                     const atEnd = noOverflow || gameShowcase.scrollLeft >= maxScroll - 4;
@@ -231,24 +237,58 @@
                     gameShowcaseWrap.classList.toggle('at-end', atEnd);
                 };
 
-                const getScrollStep = () => {
-                    const card = gameShowcase.querySelector('.gamecont');
-                    if (!card) return gameShowcase.clientWidth * 0.8;
-                    const gap = parseFloat(getComputedStyle(gameShowcase).gap) || 20;
-                    return card.getBoundingClientRect().width + gap;
+                const scrollToCenteredCard = (direction) => {
+                    const cards = getCards();
+                    if (!cards.length) return;
+
+                    const showcaseCenter =
+                        gameShowcase.scrollLeft + gameShowcase.clientWidth / 2;
+
+                    let closestIndex = 0;
+                    let closestDist = Infinity;
+
+                    cards.forEach((card, idx) => {
+                        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+                        const dist = Math.abs(cardCenter - showcaseCenter);
+                        if (dist < closestDist) {
+                            closestDist = dist;
+                            closestIndex = idx;
+                        }
+                    });
+
+                    const targetIndex = Math.min(
+                        cards.length - 1,
+                        Math.max(0, closestIndex + direction)
+                    );
+                    const targetCard = cards[targetIndex];
+                    const maxScroll = getMaxScroll();
+
+                    const rawTargetLeft =
+                        targetCard.offsetLeft -
+                        (gameShowcase.clientWidth - targetCard.offsetWidth) / 2;
+                    const targetLeft = Math.min(maxScroll, Math.max(0, rawTargetLeft));
+
+                    gameShowcase.scrollTo({
+                        left: targetLeft,
+                        behavior: 'smooth'
+                    });
                 };
 
-                prevBtn?.addEventListener('click', () => {
-                    gameShowcase.scrollBy({ left: -getScrollStep(), behavior: 'smooth' });
-                });
+                prevBtn?.addEventListener('click', () => scrollToCenteredCard(-1));
+                nextBtn?.addEventListener('click', () => scrollToCenteredCard(1));
 
-                nextBtn?.addEventListener('click', () => {
-                    gameShowcase.scrollBy({ left: getScrollStep(), behavior: 'smooth' });
-                });
+                let scrollTimer;
+                const onScroll = () => {
+                    updateEdgeState();
+                    clearTimeout(scrollTimer);
+                    scrollTimer = setTimeout(updateEdgeState, 120);
+                };
 
-                gameShowcase.addEventListener('scroll', updateEdgeFades, { passive: true });
-                window.addEventListener('resize', updateEdgeFades);
-                updateEdgeFades();
+                gameShowcase.addEventListener('scroll', onScroll, { passive: true });
+                gameShowcase.addEventListener('scrollend', updateEdgeState, { passive: true });
+                window.addEventListener('resize', updateEdgeState);
+
+                updateEdgeState();
             }
         </script>
     </body>
